@@ -1,0 +1,17 @@
+<?php
+class LoginPlg_M extends Model
+{
+    public function DataPlg($email)
+    {
+        $dtadmin = $this->db->prepare("SELECT user_plg011, Sandi011, nm_lngkp011 
+                                     FROM penyewa WHERE user_plg011 = ?");
+        $dtadmin->bind_param("s", $email);
+        $dtadmin->execute();
+        return $dtadmin->get_result()->fetch_assoc();
+    }
+
+    public function ambildata($email)
+    {
+        return $this->DataPlg($email);
+    }
+}
